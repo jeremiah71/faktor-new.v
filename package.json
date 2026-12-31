@@ -1,0 +1,37 @@
+{
+  "name": "faktor",
+  "productName": "Faktor",
+  "version": "1.0.0",
+  "description": "Faktor invoice app",
+  "author": "Ermia",
+  "main": "main.js",
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.0.12"
+  },
+  "dependencies": {
+    "html5-qrcode": "2.3.8"
+  },
+  "build": {
+    "appId": "com.ermia.faktor",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**"
+    ],
+    "win": {
+      "icon": "app/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "artifactName": "Faktor-Setup.exe",
+      "shortcutName": "فاکتور"
+    },
+    "portable": {
+      "artifactName": "Faktor-Portable.exe"
+    }
+  }
+}
