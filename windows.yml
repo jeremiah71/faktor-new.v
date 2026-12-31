@@ -1,0 +1,24 @@
+name: Build Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm install
+      - name: Add barcode library
+        run: copy node_modules\html5-qrcode\html5-qrcode.min.js app\
+        shell: cmd
+      - name: Build
+        run: npx electron-builder --win --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: faktor-windows
+          path: dist/*.exe
